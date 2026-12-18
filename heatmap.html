@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See which keys you mispress most often, based on your actual typing mistakes.">
+    <title>Keyboard Accuracy Heatmap</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">🔥 Keyboard Heatmap</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">Target your weak keys</p>
+            <h1>Keyboard <span>Heatmap</span></h1>
+            <p>Keys you mistype are highlighted with an error count. Based on your actual typing history, not guesses.</p>
+        </section>
+
+        <section class="dashboard-root">
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Error Heatmap</h2>
+                        <p class="panel-subtitle" id="heatmap-summary">No keyboard data yet.</p>
+                    </div>
+                </div>
+
+                <div id="heatmap-empty" class="empty-state">
+                    <h3>Not enough data yet</h3>
+                    <p>Complete a typing test (and make some mistakes) to build your keyboard heatmap.</p>
+                </div>
+
+                <div id="heatmap" class="keyboard" hidden aria-label="Keyboard error heatmap"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

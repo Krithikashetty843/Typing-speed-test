@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your typing achievements and badges. Badges unlock automatically as you complete tests and daily challenges.">
+    <title>Achievements</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">🏆 Achievements</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">Milestones you've earned</p>
+            <h1>Achievements <span>&amp; Badges</span></h1>
+            <p>Badges unlock automatically based on your actual test results and daily challenge completions.</p>
+        </section>
+
+        <section class="dashboard-root">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Your Badges</h2>
+                        <p class="panel-subtitle" id="achievements-count">0 of 7 unlocked</p>
+                    </div>
+                    <span class="badge-hint">Locked badges show what to work toward.</span>
+                </div>
+                <div id="achievements-grid" class="badge-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

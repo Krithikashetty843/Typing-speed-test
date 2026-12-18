@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a custom typing practice session with your own passage and a chosen duration.">
+    <title>Custom Typing Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">✍️ Custom Practice</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">Your text, your pace</p>
+            <h1>Custom <span>Practice</span></h1>
+            <p>Paste or type any passage, choose a duration, and start practising. Works like a standard test with live highlighting.</p>
+        </section>
+
+        <section class="dashboard-root">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Set Up Your Practice</h2>
+                        <p class="panel-subtitle">Your passage is kept in this tab only (session memory).</p>
+                    </div>
+                </div>
+
+                <label for="custom-passage-input">Passage</label>
+                <textarea id="custom-passage-input" rows="8" placeholder="Paste or type the text you want to practise..."></textarea>
+
+                <div class="inline-form three">
+                    <div>
+                        <label for="custom-duration">Duration</label>
+                        <select id="custom-duration">
+                            <option value="15">15 seconds</option>
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>60 seconds</option>
+                            <option value="120">120 seconds</option>
+                        </select>
+                    </div>
+                    <div class="align-end">
+                        <button id="custom-start" type="button">Start Practice →</button>
+                    </div>
+                </div>
+
+                <p id="custom-error" class="form-error" role="alert" hidden></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

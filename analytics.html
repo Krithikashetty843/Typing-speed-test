@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your typing analytics: average WPM, best WPM, accuracy trends, and total tests from your saved history.">
+    <title>Typing Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">📈 Analytics</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">Your progress at a glance</p>
+            <h1>Performance <span>Analytics</span></h1>
+            <p>Real statistics computed from your saved test history. No data means an empty state — everything here comes from actual tests.</p>
+        </section>
+
+        <section id="analytics-content" class="dashboard-root">
+            <div id="analytics-metrics" class="stats" aria-label="Analytics summary"></div>
+
+            <section class="panel" aria-labelledby="chart-heading">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="chart-heading">WPM &amp; Accuracy Over Time</h2>
+                        <p class="panel-subtitle">Your saved history, ordered from oldest to newest.</p>
+                    </div>
+                    <button id="analytics-refresh" class="secondary" type="button">↻ Refresh</button>
+                </div>
+                <div id="analytics-chart" class="chart-container">
+                    <div class="empty-state"><h3>No data yet</h3><p>Complete a typing test to see your trends here.</p></div>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="history-table-heading">
+                <h2 id="history-table-heading">Recent Tests</h2>
+                <p class="panel-subtitle">Your last 10 completed tests.</p>
+                <div class="table-wrap">
+                    <table class="data-table" id="analytics-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Duration</th>
+                                <th scope="col">Difficulty</th>
+                                <th scope="col">WPM</th>
+                                <th scope="col">Accuracy</th>
+                                <th scope="col">Errors</th>
+                            </tr>
+                        </thead>
+                        <tbody><tr><td colspan="6" class="leaderboard-empty">No completed tests yet.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

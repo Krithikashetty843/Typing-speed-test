@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A local-only typing leaderboard stored in your browser. No fake users; shared rankings would require a backend.">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">🌐 Leaderboard (Local)</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">Local only — no backend</p>
+            <h1>Leaderboard</h1>
+            <p>This is a <strong>local leaderboard</strong> stored in your browser. It contains no fake users. A shared, multi-user leaderboard requires a backend, accounts, and a data source — which is not part of this static app.</p>
+        </section>
+
+        <section id="leaderboard-panel" class="dashboard-root">
+            <div class="leaderboard-grid">
+                <section class="panel" aria-labelledby="username-heading">
+                    <h2 id="username-heading">Your Username</h2>
+                    <p class="panel-subtitle">Used only for this local leaderboard. Max 24 characters.</p>
+                    <div class="inline-form">
+                        <label for="username-input" class="sr-only">Username</label>
+                        <input id="username-input" type="text" maxlength="24" placeholder="Enter a username" autocomplete="off">
+                        <button id="save-username" class="secondary" type="button">Set Username</button>
+                    </div>
+                    <p class="hint">Current username: <strong id="username-label">not set</strong></p>
+                </section>
+
+                <section class="panel" aria-labelledby="runs-heading">
+                    <h2 id="runs-heading">Record a Run</h2>
+                    <p class="panel-subtitle">Manually log a run's results (e.g., from a test you took).</p>
+                    <div class="inline-form three">
+                        <div>
+                            <label for="run-wpm">WPM</label>
+                            <input id="run-wpm" type="number" min="0" step="1" placeholder="60">
+                        </div>
+                        <div>
+                            <label for="run-accuracy">Accuracy %</label>
+                            <input id="run-accuracy" type="number" min="0" max="100" step="1" placeholder="95">
+                        </div>
+                        <div class="align-end">
+                            <button id="save-run" type="button">Save Run</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel" aria-labelledby="table-heading">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="table-heading">Local Rankings</h2>
+                        <p class="panel-subtitle" id="leaderboard-note">This is a local leaderboard stored in your browser.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Rank</th>
+                                <th scope="col">Username</th>
+                                <th scope="col">WPM</th>
+                                <th scope="col">Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <tr><td colspan="4" class="leaderboard-empty">No local runs yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

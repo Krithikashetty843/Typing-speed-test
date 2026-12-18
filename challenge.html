@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take on today's typing challenge, track your streak, and complete one challenge per day.">
+    <title>Daily Typing Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">🔥 Daily Challenge</div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="heading">
+            <p class="tag">One challenge a day</p>
+            <h1>Daily <span>Challenge</span></h1>
+            <p>A fresh passage every day. Complete it once per day to build your streak.</p>
+        </section>
+
+        <section id="challenge-setup" class="dashboard-root">
+            <div class="challenge-grid">
+                <section class="panel challenge-passage-panel" aria-labelledby="challenge-passage-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="challenge-passage-heading">Today's Passage</h2>
+                            <p class="panel-subtitle">
+                                <span id="challenge-date">Today</span> •
+                                <span id="challenge-meta">Difficulty: Medium • 60 seconds</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="challenge-passage" class="passage passage-static" aria-label="Today's challenge passage"></div>
+
+                    <div class="challenge-actions">
+                        <button id="challenge-start" type="button">Start Challenge →</button>
+                    </div>
+                </section>
+
+                <aside class="challenge-side">
+                    <section class="panel" aria-labelledby="status-heading">
+                        <h2 id="status-heading">Your Status</h2>
+                        <p id="challenge-status" class="status-line">Not completed yet.</p>
+                        <p id="challenge-streak" class="streak-line">Current streak: 0 days</p>
+                    </section>
+
+                    <section class="panel" aria-labelledby="rules-heading">
+                        <h2 id="rules-heading">How It Works</h2>
+                        <ul class="info-list">
+                            <li>One completion per calendar day.</li>
+                            <li>Your streak increases when you complete on consecutive days.</li>
+                            <li>Completing the same day twice does not increase the streak.</li>
+                            <li>Progress is saved in this browser.</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+    </footer>
+</body>
+
+</html>

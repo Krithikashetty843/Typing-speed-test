@@ -4,119 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Improve your typing speed with 15, 30, 60, and 120 second tests across Easy, Medium, and Hard difficulty.">
     <title>Typing Speed Test | Home</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .home-page {
-            max-width: 900px;
-            margin: 70px auto;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .home-icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        .home-page h1 {
-            font-size: clamp(36px, 6vw, 60px);
-            margin-bottom: 18px;
-        }
-
-        .home-page h1 span {
-            color: #8b7cff;
-        }
-
-        .home-description {
-            max-width: 600px;
-            margin: 0 auto 35px;
-            line-height: 1.8;
-            opacity: 0.8;
-        }
-
-        .home-card {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 28px;
-            border: 1px solid #393354;
-            border-radius: 20px;
-            background: #17152b;
-        }
-
-        .home-card h2 {
-            margin-top: 0;
-        }
-
-        .home-page .time-modes {
-            margin: 25px 0;
-        }
-
-        .start-button {
-            display: inline-block;
-            width: 100%;
-            max-width: 300px;
-            padding: 15px 25px;
-            border: none;
-            border-radius: 12px;
-            background: #6d5dfc;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .start-button:hover {
-            background: #8578ff;
-            transform: translateY(-2px);
-        }
-
-        .home-footer {
-            margin-top: 35px;
-            font-size: 13px;
-            opacity: 0.65;
-        }
-    </style>
 </head>
 
 <body>
-    <button id="theme-toggle" class="theme-toggle">
-        🌙 Dark Mode
-    </button>
+    <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">⌨️ Typing Speed Test</a>
+        <div class="best-score">🏆 Best WPM: <span id="home-best">0</span></div>
+    </header>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Home</a>
+        <a href="analytics.html" data-nav="analytics">Analytics</a>
+        <a href="challenge.html" data-nav="challenge">Daily Challenge</a>
+        <a href="achievements.html" data-nav="achievements">Achievements</a>
+        <a href="leaderboard.html" data-nav="leaderboard">Leaderboard</a>
+        <a href="custom.html" data-nav="custom">Custom Practice</a>
+        <a href="heatmap.html" data-nav="heatmap">Heatmap</a>
+    </nav>
 
     <main class="home-page">
-        <div class="home-icon">⌨️</div>
+        <div class="home-icon" aria-hidden="true">⌨️</div>
 
         <h1>Test Your <span>Typing Speed</span></h1>
 
         <p class="home-description">
-            Discover how fast you can type! Challenge yourself,
-            improve your accuracy, and track your progress with
-            our simple and interactive typing test.
+            Discover how fast you can type! Challenge yourself, improve your
+            accuracy, and track your progress with our simple and interactive
+            typing test.
         </p>
 
-        <section class="home-card">
-            <h2>Ready to take the test?</h2>
-            <p>Choose your test duration</p>
+        <section class="home-card" aria-labelledby="home-heading">
+            <h2 id="home-heading">Ready to take the test?</h2>
+            <p class="card-subtitle">Choose your test duration</p>
 
-            <div class="time-modes">
-                <button class="time-btn" data-time="15">15 sec</button>
-                <button class="time-btn active" data-time="30">30 sec</button>
-                <button class="time-btn" data-time="60">60 sec</button>
-                <button class="time-btn" data-time="120">120 sec</button>
-            </div>
-            <p>Choose difficulty level</p>
-
-            <div class="difficulty-modes">
-                <button class="difficulty-btn active" data-level="easy">Easy</button>
-                <button class="difficulty-btn" data-level="medium">Medium</button>
-                <button class="difficulty-btn" data-level="hard">Hard</button>
+            <div class="time-modes" role="group" aria-label="Test duration">
+                <button class="time-btn" type="button" data-time="15">15 sec</button>
+                <button class="time-btn active" type="button" data-time="30">30 sec</button>
+                <button class="time-btn" type="button" data-time="60">60 sec</button>
+                <button class="time-btn" type="button" data-time="120">120 sec</button>
             </div>
 
-            <button class="start-button" id="start-test">
+            <p class="choice-label">Choose difficulty level</p>
+
+            <div class="difficulty-modes" role="group" aria-label="Difficulty level">
+                <button class="difficulty-btn active" type="button" data-level="easy">Easy</button>
+                <button class="difficulty-btn" type="button" data-level="medium">Medium</button>
+                <button class="difficulty-btn" type="button" data-level="hard">Hard</button>
+            </div>
+
+            <button class="start-button" id="start-test" type="button">
                 Start Test →
             </button>
+        </section>
+
+        <section class="dashboard-hub" aria-label="Toolbox">
+            <h2 class="hub-title">Toolbox</h2>
+            <div class="hub-grid">
+                <a class="hub-card" href="analytics.html">
+                    <span class="hub-icon" aria-hidden="true">📈</span>
+                    <h3>Analytics</h3>
+                    <p>Average/best WPM, accuracy, and trends from your history.</p>
+                </a>
+                <a class="hub-card" href="challenge.html">
+                    <span class="hub-icon" aria-hidden="true">🔥</span>
+                    <h3>Daily Challenge</h3>
+                    <p>Today's passage, streak, and one completion per day.</p>
+                </a>
+                <a class="hub-card" href="achievements.html">
+                    <span class="hub-icon" aria-hidden="true">🏆</span>
+                    <h3>Achievements</h3>
+                    <p>Badges that unlock as you improve.</p>
+                </a>
+                <a class="hub-card" href="leaderboard.html">
+                    <span class="hub-icon" aria-hidden="true">🌐</span>
+                    <h3>Leaderboard</h3>
+                    <p>Local rankings stored in your browser.</p>
+                </a>
+                <a class="hub-card" href="custom.html">
+                    <span class="hub-icon" aria-hidden="true">✍️</span>
+                    <h3>Custom Practice</h3>
+                    <p>Practise on your own passage and duration.</p>
+                </a>
+                <a class="hub-card" href="heatmap.html">
+                    <span class="hub-icon" aria-hidden="true">⌨️</span>
+                    <h3>Heatmap</h3>
+                    <p>See which keys you mispress most.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="feature-strip" aria-label="What you get">
+            <div class="feature">
+                <div class="feature-icon" aria-hidden="true">⚡</div>
+                <h3>Real-time feedback</h3>
+                <p>See correct, incorrect, and current characters highlighted as you type.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon" aria-hidden="true">🎯</div>
+                <h3>Accuracy &amp; errors</h3>
+                <p>Track your WPM, accuracy, and mistake count with a live dashboard.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon" aria-hidden="true">🏆</div>
+                <h3>Progress tracking</h3>
+                <p>Save your best WPM and recent test history automatically in your browser.</p>
+            </div>
         </section>
 
         <p class="home-footer">
@@ -124,67 +121,7 @@
         </p>
     </main>
 
-    <script>
-        // ===== THEME TOGGLE =====
-        const themeToggle = document.getElementById("theme-toggle");
-
-        // Load saved theme
-        if (localStorage.getItem("theme") === "light") {
-            document.body.classList.add("light-mode");
-            themeToggle.textContent = "🌙 Dark Mode";
-        } else {
-            themeToggle.textContent = "☀️ Light Mode";
-        }
-
-        // Switch theme
-        themeToggle.addEventListener("click", () => {
-            document.body.classList.toggle("light-mode");
-
-            if (document.body.classList.contains("light-mode")) {
-                localStorage.setItem("theme", "light");
-                themeToggle.textContent = "🌙 Dark Mode";
-            } else {
-                localStorage.setItem("theme", "dark");
-                themeToggle.textContent = "☀️ Light Mode";
-            }
-        });
-        let selectedDuration = 30;
-        let selectedDifficulty = "easy";
-
-        const difficultyButtons = document.querySelectorAll(".difficulty-btn");
-
-        difficultyButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                selectedDifficulty = button.dataset.level;
-
-                difficultyButtons.forEach(item =>
-                    item.classList.remove("active")
-                );
-
-                button.classList.add("active");
-            });
-        });
-
-        const timeButtons = document.querySelectorAll(".time-btn");
-
-        timeButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                selectedDuration = Number(button.dataset.time);
-
-                timeButtons.forEach(item =>
-                    item.classList.remove("active")
-                );
-
-                button.classList.add("active");
-            });
-        });
-
-        document.getElementById("start-test").addEventListener("click", () => {
-            window.location.href = "test.html?duration=" + selectedDuration +
-                "&difficulty=" + selectedDifficulty;
-        });
-    </script>
-
+    <script src="script.js"></script>
 </body>
 
 </html>
